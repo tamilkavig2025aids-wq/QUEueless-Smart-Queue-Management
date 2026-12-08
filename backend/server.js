@@ -6,8 +6,9 @@ const cookieParser = require("cookie-parser");
 require("dotenv").config();
 
 const connectDB = require("./config/db");
+const tokenRoutes = require("./routes/tokenRoutes");
 const authRoutes = require("./routes/authRoutes");
-
+const queueRoutes = require("./routes/queueRoutes");
 const app = express();
 
 // Security middleware
@@ -37,7 +38,12 @@ app.get("/", (req, res) => {
 // Authentication API
 app.use("/api/auth", authRoutes);
 
+// Token API
+app.use("/api/tokens", tokenRoutes);
 // Start server
+// Queue Management API
+app.use("/api/queue", queueRoutes);
+
 const PORT = process.env.PORT || 5000;
 
 const startServer = async () => {

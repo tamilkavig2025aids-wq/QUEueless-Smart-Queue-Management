@@ -14,7 +14,18 @@ const protect = async (req, res, next) => {
             });
         }
 
-        const decoded = jwt.verify(token, process.env.JWT_SECRET);
+        let decoded;
+
+        try {
+            decoded = jwt.verify(token, process.env.JWT_SECRET);
+        } catch (jwtError) {
+            console.error("JWT verification failed:", jwtError.message);
+
+            return res.status(401).json({
+                success: false,
+                message: "Invalid or expired authentication token."
+            });
+        }
 
         const user = await User.findById(decoded.id);
 
@@ -26,12 +37,14 @@ const protect = async (req, res, next) => {
         }
 
         req.user = user;
-
         next();
+
     } catch (error) {
-        return res.status(401).json({
+        console.error("Authentication error:", error.message);
+
+        return res.status(500).json({
             success: false,
-            message: "Invalid or expired authentication token."
+            message: "Authentication failed."
         });
     }
 };
