@@ -1,5 +1,9 @@
-
+﻿
 import { useState } from "react";
+import { useAuth } from "./context/AuthContext";
+import Login from "./pages/Login";
+import CustomerDashboard from "./pages/CustomerDashboard";
+
 import {
   LayoutDashboard,
   Ticket,
@@ -38,10 +42,27 @@ const counters = [
 ];
 
 function App() {
+  const { user, loading, logout } = useAuth();
+
   const [activePage, setActivePage] = useState("Dashboard");
   const [search, setSearch] = useState("");
   const [mobileMenu, setMobileMenu] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
+
+  // Check authentication
+  if (loading) {
+    return <div className="auth-page">Checking login session...</div>;
+  }
+
+  // Show login when user is not authenticated
+  if (!user) {
+    return <Login />;
+  }
+
+  // Show customer dashboard for customers
+  if (user.role === "customer") {
+    return <CustomerDashboard />;
+  }
 
   const filteredTokens = tokens.filter((item) =>
     `${item.token} ${item.name} ${item.service} ${item.status}`
@@ -107,7 +128,9 @@ function App() {
               )}
             </div>
 
-            <div className="topbar-avatar">TK</div>
+            <button className="primary-button" onClick={logout}>
+              Logout
+            </button>
           </div>
         </header>
 

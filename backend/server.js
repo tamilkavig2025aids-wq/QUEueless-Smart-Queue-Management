@@ -1,4 +1,4 @@
-
+﻿
 const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
@@ -9,6 +9,8 @@ const connectDB = require("./config/db");
 const tokenRoutes = require("./routes/tokenRoutes");
 const authRoutes = require("./routes/authRoutes");
 const queueRoutes = require("./routes/queueRoutes");
+const organizationRoutes = require("./routes/organizationRoutes");
+const serviceRoutes = require("./routes/serviceRoutes");
 const app = express();
 
 // Security middleware
@@ -43,6 +45,8 @@ app.use("/api/tokens", tokenRoutes);
 // Start server
 // Queue Management API
 app.use("/api/queue", queueRoutes);
+app.use("/api/organizations", organizationRoutes);
+app.use("/api/services", serviceRoutes);
 
 const PORT = process.env.PORT || 5000;
 
@@ -55,3 +59,4 @@ const startServer = async () => {
 };
 
 startServer();
+
